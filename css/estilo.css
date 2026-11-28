@@ -176,3 +176,15 @@ main {
     background-color: #ff5e5e;
     border-radius: 50%;
 }
+
+#mensagem {
+    color: #ff5e5e;
+    font-size: 20px;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+#mensagem:empty {
+    display: none;
+}

@@ -15,6 +15,9 @@ let intervalo = null;
 let pontuacao = 0;
 const elementoPontuacao = document.getElementById("pontuacao");
 
+let partidaEncerrada = false;
+const elementoMensagem = document.getElementById("mensagem");
+
 
 function criarTabuleiro() {
     for (let i = 0; i < tamanhoTabuleiro * tamanhoTabuleiro; i++) {
@@ -87,17 +90,40 @@ function moverCobrinha() {
         novaCabeca.y < 0 ||
         novaCabeca.y >= tamanhoTabuleiro
     ) {
-        clearInterval(intervalo);
-        intervalo = null;
+        encerrarPartida("GAME OVER — Você bateu na parede!");
+        return;
+    }
+
+    const comeuFruta =
+        novaCabeca.x === fruta.x &&
+        novaCabeca.y === fruta.y;
+
+    const corpo = comeuFruta ? cobrinha : cobrinha.slice(0, -1);
+
+    if (
+        corpo.some(parte =>
+            parte.x === novaCabeca.x &&
+            parte.y === novaCabeca.y
+        )
+    ) {
+        encerrarPartida("GAME OVER — Você bateu no próprio corpo!");
         return;
     }
 
     cobrinha.unshift(novaCabeca);
 
-    if (novaCabeca.x === fruta.x && novaCabeca.y === fruta.y) {
+    if (comeuFruta) {
         pontuacao += 10;
         elementoPontuacao.textContent = pontuacao;
+        if (cobrinha.length === tamanhoTabuleiro * tamanhoTabuleiro) {
+            fruta = null;
 
+            limparTabuleiro();
+            desenharCobrinha();
+
+            encerrarPartida("PARABÉNS! Você venceu o jogo!");
+            return;
+        }
         gerarFruta();
     } else {
         cobrinha.pop();
@@ -109,10 +135,19 @@ function moverCobrinha() {
 
 }
 
+function encerrarPartida(mensagem) {
+    clearInterval(intervalo);
+    intervalo = null;
+    partidaEncerrada = true;
+
+    elementoMensagem.textContent = mensagem;
+}
+
+
 const botaoIniciar = document.getElementById("iniciar");
 
 botaoIniciar.addEventListener("click", function () {
-    if (intervalo === null) {
+    if (intervalo === null && !partidaEncerrada) {
         intervalo = setInterval(moverCobrinha, 200);
     }
 });
