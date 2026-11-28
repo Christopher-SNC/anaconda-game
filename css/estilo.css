@@ -65,6 +65,9 @@ main {
     border: 2px solid #38734f;
     border-radius: 8px;
     margin-bottom: 15px;
+    display: grid;
+    grid-template-columns: repeat(20, 1fr);
+    grid-template-rows: repeat(20, 1fr);
 }
 
 #dificuldade {
@@ -154,4 +157,22 @@ main {
     #instrucoes p {
         font-size: 12px;
     }
+}
+
+.celula {
+    border: 1px solid #172b22;
+}
+
+.cobrinha {
+    background-color: #54df80;
+    border-radius: 3px;
+}
+
+.cabeca {
+    background-color: #a2ffb5;
+}
+
+.fruta {
+    background-color: #ff5e5e;
+    border-radius: 50%;
 }
