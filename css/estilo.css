@@ -1,0 +1,157 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #090f0d;
+    color: #e8f5ec;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center;
+    padding: 30px 15px;
+}
+
+header h1 {
+    color: #54df80;
+    font-size: 36px;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+}
+
+header p {
+    color: #a8b9ae;
+    margin-top: 10px;
+}
+
+main {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 0 15px 30px;
+}
+
+.placar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.indicador {
+    flex: 1;
+    background-color: #172b22;
+    border: 1px solid #38734f;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+    min-width: 0;
+}
+
+.indicador span {
+    display: block;
+    color: #54df80;
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+#tabuleiro {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    background-color: #0c1710;
+    border: 2px solid #38734f;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+#dificuldade {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+    padding: 5px;
+    background-color: #0c1710;
+    color: #e8f5ec;
+    border: 1px solid #38734f;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.controles {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.controles button {
+    flex: 1;
+    padding: 12px;
+    background-color: #172b22;
+    color: #e8f5ec;
+    border: 1px solid #38734f;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#iniciar {
+    background-color: #54df80;
+    color: #090f0d;
+}
+
+.controles button:hover {
+    filter: brightness(1.2);
+}
+
+#instrucoes {
+    background-color: #172b22;
+    border: 1px solid #38734f;
+    border-radius: 8px;
+    padding: 15px;
+    line-height: 1.6;
+}
+
+#instrucoes h2 {
+    color: #54df80;
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+#instrucoes p {
+    color: #a8b9ae;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 26px;
+        letter-spacing: 2px;
+    }
+
+    .placar {
+        gap: 6px;
+    }
+
+    .indicador {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .indicador span {
+        font-size: 20px;
+    }
+
+    .controles button {
+        padding: 10px 5px;
+        font-size: 12px;
+    }
+
+    #instrucoes p {
+        font-size: 12px;
+    }
+}
