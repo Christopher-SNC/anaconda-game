@@ -10,7 +10,11 @@ let cobrinha = [
 let fruta;
 let direcao = { x: 1, y: 0 };
 let proximaDirecao = { x: 1, y: 0 };
+
 let intervalo = null;
+let pontuacao = 0;
+const elementoPontuacao = document.getElementById("pontuacao");
+
 
 function criarTabuleiro() {
     for (let i = 0; i < tamanhoTabuleiro * tamanhoTabuleiro; i++) {
@@ -89,7 +93,15 @@ function moverCobrinha() {
     }
 
     cobrinha.unshift(novaCabeca);
-    cobrinha.pop();
+
+    if (novaCabeca.x === fruta.x && novaCabeca.y === fruta.y) {
+        pontuacao += 10;
+        elementoPontuacao.textContent = pontuacao;
+
+        gerarFruta();
+    } else {
+        cobrinha.pop();
+    }
 
     limparTabuleiro();
     desenharCobrinha();
