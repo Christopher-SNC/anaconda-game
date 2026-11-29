@@ -188,3 +188,54 @@ main {
 #mensagem:empty {
     display: none;
 }
+
+.controles-mobile {
+    display: none;
+    grid-template-columns: repeat(3, 55px);
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 25px;
+}
+
+.controles-mobile button {
+    height: 55px;
+    background-color: #172b22;
+    color: #54df80;
+    border: 1px solid #38734f;
+    border-radius: 8px;
+    font-size: 26px;
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.controles-mobile button:active {
+    background-color: #54df80;
+    color: #090f0d;
+}
+
+#cima {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+#esquerda {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+#baixo {
+    grid-column: 2;
+    grid-row: 2;
+}
+
+#direita {
+    grid-column: 3;
+    grid-row: 2;
+}
+
+@media (max-width: 600px),
+(pointer: coarse) {
+    .controles-mobile {
+        display: grid;
+    }
+}

@@ -32,6 +32,37 @@ const elementoRecorde = document.getElementById("recorde");
 let recorde = 0;
 
 
+
+const botaoCima = document.getElementById("cima");
+const botaoBaixo = document.getElementById("baixo");
+const botaoEsquerda = document.getElementById("esquerda");
+const botaoDireita = document.getElementById("direita");
+
+botaoCima.addEventListener("click", function () {
+    if (intervalo !== null && direcao.y === 0) {
+        proximaDirecao = { x: 0, y: -1 };
+    }
+});
+
+botaoBaixo.addEventListener("click", function () {
+    if (intervalo !== null && direcao.y === 0) {
+        proximaDirecao = { x: 0, y: 1 };
+    }
+});
+
+botaoEsquerda.addEventListener("click", function () {
+    if (intervalo !== null && direcao.x === 0) {
+        proximaDirecao = { x: -1, y: 0 };
+    }
+});
+
+botaoDireita.addEventListener("click", function () {
+    if (intervalo !== null && direcao.x === 0) {
+        proximaDirecao = { x: 1, y: 0 };
+    }
+});
+
+
 function criarTabuleiro() {
     for (let i = 0; i < tamanhoTabuleiro * tamanhoTabuleiro; i++) {
         const celula = document.createElement("div");
