@@ -31,6 +31,12 @@ const elementoRecorde = document.getElementById("recorde");
 
 let recorde = 0;
 
+const recordesMemoria = {
+    facil: 0,
+    normal: 0,
+    dificil: 0
+};
+
 
 
 const botaoCima = document.getElementById("cima");
@@ -93,18 +99,39 @@ function desenharCobrinha() {
 desenharCobrinha();
 
 function gerarFruta() {
+    const posicoesLivres = [];
 
-    do {
-        fruta = {
-            x: Math.floor(Math.random() * tamanhoTabuleiro),
-            y: Math.floor(Math.random() * tamanhoTabuleiro)
-        };
-    } while (
-        cobrinha.some(parte => parte.x === fruta.x && parte.y === fruta.y)
+    for (let y = 0; y < tamanhoTabuleiro; y++) {
+        for (let x = 0; x < tamanhoTabuleiro; x++) {
+
+            const ocupada = cobrinha.some(parte =>
+                parte.x === x && parte.y === y
+            );
+
+            if (!ocupada) {
+                posicoesLivres.push({ x: x, y: y });
+            }
+        }
+    }
+
+    if (posicoesLivres.length === 0) {
+        fruta = null;
+        return;
+    }
+
+    const indice = Math.floor(
+        Math.random() * posicoesLivres.length
     );
+
+    fruta = posicoesLivres[indice];
 }
 
 function desenharFruta() {
+
+    if (fruta === null) {
+        return;
+    }
+
     const indice = fruta.y * tamanhoTabuleiro + fruta.x;
 
     celulas[indice].classList.add("fruta");
@@ -217,7 +244,8 @@ document.addEventListener("keydown", function (evento) {
     }
 
     const tecla = evento.key.toLowerCase();
-    if (tecla.startsWith("arrow") && evento.target.tagName !== "SELECT") {
+
+    if (tecla.startsWith("arrow")) {
         evento.preventDefault();
     }
 
@@ -284,22 +312,48 @@ function reiniciarPartida() {
 botaoReiniciar.addEventListener("click", reiniciarPartida);
 
 function atualizarRecorde() {
-    if (pontuacao > recorde) {
-        recorde = pontuacao;
+    const dificuldade = elementoDificuldade.value;
+    const chave = "recordeAnaconda_" + dificuldade;
 
-        elementoRecorde.textContent = recorde;
+    recorde = Math.max(recorde, pontuacao);
+    recordesMemoria[dificuldade] = recorde;
 
-        const chave = "recordeAnaconda_" + elementoDificuldade.value;
+    try {
+        const recordeSalvo =
+            Number(localStorage.getItem(chave)) || 0;
 
-        localStorage.setItem(chave, recorde);
+        recorde = Math.max(recorde, recordeSalvo);
+
+        recordesMemoria[dificuldade] = recorde;
+
+        if (recorde > recordeSalvo) {
+            localStorage.setItem(chave, recorde);
+        }
+
+    } catch (erro) {
+        console.warn(
+            "Não foi possível sincronizar o recorde.", erro
+        );
     }
+
+    elementoRecorde.textContent = recorde;
 }
 
 function carregarRecorde() {
-    const chave = "recordeAnaconda_" + elementoDificuldade.value;
+    const dificuldade = elementoDificuldade.value;
+    const chave = "recordeAnaconda_" + dificuldade;
 
-    recorde = Number(localStorage.getItem(chave)) || 0;
+    recorde = recordesMemoria[dificuldade];
 
+    try {
+        const recordeSalvo = Number(localStorage.getItem(chave)) || 0;
+
+        recorde = Math.max(recorde, recordeSalvo);
+    } catch (erro) {
+        console.warn("Não foi possível carregar o recorde.", erro);
+    }
+
+    recordesMemoria[dificuldade] = recorde;
     elementoRecorde.textContent = recorde;
 }
 
