@@ -145,9 +145,16 @@ function encerrarPartida(mensagem) {
 
 
 const botaoIniciar = document.getElementById("iniciar");
+const botaoPausar = document.getElementById("pausar");
+const botaoReiniciar = document.getElementById("reiniciar");
+
+
 
 botaoIniciar.addEventListener("click", function () {
     if (intervalo === null && !partidaEncerrada) {
+
+        elementoMensagem.textContent = "";
+        botaoIniciar.textContent = "Iniciar";
         intervalo = setInterval(moverCobrinha, 200);
     }
 });
@@ -180,3 +187,45 @@ document.addEventListener("keydown", function (evento) {
     }
 
 });
+
+botaoPausar.addEventListener("click", function () {
+    if (intervalo !== null && !partidaEncerrada) {
+        clearInterval(intervalo);
+        intervalo = null;
+
+        elementoMensagem.textContent = "Jogo pausado";
+        botaoIniciar.textContent = "Continuar";
+    }
+});
+
+function reiniciarPartida() {
+
+    clearInterval(intervalo);
+    intervalo = null;
+    partidaEncerrada = false;
+    pontuacao = 0;
+
+
+    cobrinha = [
+        { x: 10, y: 10 },
+        { x: 9, y: 10 },
+        { x: 8, y: 10 }
+    ];
+
+
+    direcao = { x: 1, y: 0 };
+    proximaDirecao = { x: 1, y: 0 };
+
+    elementoPontuacao.textContent = pontuacao;
+    elementoMensagem.textContent = "";
+    botaoIniciar.textContent = "Iniciar";
+
+    limparTabuleiro();
+    gerarFruta();
+    desenharCobrinha();
+    desenharFruta();
+
+
+}
+
+botaoReiniciar.addEventListener("click", reiniciarPartida);
