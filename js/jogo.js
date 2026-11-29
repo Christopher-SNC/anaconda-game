@@ -18,6 +18,19 @@ const elementoPontuacao = document.getElementById("pontuacao");
 let partidaEncerrada = false;
 const elementoMensagem = document.getElementById("mensagem");
 
+const elementoDificuldade = document.getElementById("dificuldade");
+
+const velocidades = {
+    facil: 300,
+    normal: 200,
+    dificil: 100
+};
+
+
+const elementoRecorde = document.getElementById("recorde");
+
+let recorde = 0;
+
 
 function criarTabuleiro() {
     for (let i = 0; i < tamanhoTabuleiro * tamanhoTabuleiro; i++) {
@@ -115,6 +128,9 @@ function moverCobrinha() {
     if (comeuFruta) {
         pontuacao += 10;
         elementoPontuacao.textContent = pontuacao;
+
+        atualizarRecorde();
+
         if (cobrinha.length === tamanhoTabuleiro * tamanhoTabuleiro) {
             fruta = null;
 
@@ -155,7 +171,11 @@ botaoIniciar.addEventListener("click", function () {
 
         elementoMensagem.textContent = "";
         botaoIniciar.textContent = "Iniciar";
-        intervalo = setInterval(moverCobrinha, 200);
+        const velocidade = velocidades[elementoDificuldade.value];
+
+        intervalo = setInterval(moverCobrinha, velocidade);
+
+        elementoDificuldade.disabled = true;
     }
 });
 
@@ -200,6 +220,8 @@ botaoPausar.addEventListener("click", function () {
 
 function reiniciarPartida() {
 
+    elementoDificuldade.disabled = false;
+
     clearInterval(intervalo);
     intervalo = null;
     partidaEncerrada = false;
@@ -229,3 +251,27 @@ function reiniciarPartida() {
 }
 
 botaoReiniciar.addEventListener("click", reiniciarPartida);
+
+function atualizarRecorde() {
+    if (pontuacao > recorde) {
+        recorde = pontuacao;
+
+        elementoRecorde.textContent = recorde;
+
+        const chave = "recordeAnaconda_" + elementoDificuldade.value;
+
+        localStorage.setItem(chave, recorde);
+    }
+}
+
+function carregarRecorde() {
+    const chave = "recordeAnaconda_" + elementoDificuldade.value;
+
+    recorde = Number(localStorage.getItem(chave)) || 0;
+
+    elementoRecorde.textContent = recorde;
+}
+
+elementoDificuldade.addEventListener("change", carregarRecorde);
+
+carregarRecorde();
